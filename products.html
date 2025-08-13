@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - MenStyle</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- NAV_FIX_START -->
+<style>
+  .navbar{background:#2f4052;color:#fff;padding:12px 20px;}
+  .navbar .container{display:flex;align-items:center;gap:24px;max-width:1200px;margin:0 auto;}
+  .navbar .logo{font-weight:700;font-size:28px;color:#61b3ff;text-decoration:none;}
+  .navbar .nav-links{list-style:none;margin:0;padding:0;display:flex;gap:18px;align-items:center;}
+  .navbar .nav-links li{list-style:none;}
+  .navbar .nav-links a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;display:flex;align-items:center;gap:8px;}
+  .navbar .nav-links a:hover{background:rgba(255,255,255,.1);}
+</style>
+<!-- NAV_FIX_END -->
+</head>
+<body>
+    <!-- Navigation -->
+    <!-- NAV_START -->
+<nav class="navbar">
+  <div class="container">
+    <a class="logo" href="index.html">MenStyle</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="register.html">Register</a></li>
+      <li><a href="profile.html" id="nav-profile">Profile</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- NAV_END -->
+
+    <!-- Main Content -->
+    <div class="sidebar-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3 class="sidebar-title">Filters</h3>
+            
+            <div class="filter-group">
+                <label class="filter-label">Category</label>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" name="category" value="shirts" checked>
+                        <span>T-Shirts</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" name="category" value="pants">
+                        <span>Jeans</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" name="category" value="shirts">
+                        <span>Shirts</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" name="category" value="jackets">
+                        <span>Jackets</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Price Range</label>
+                <input type="range" id="price-range" min="0" max="200" value="200" class="price-slider">
+                <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-medium); margin-top: 0.5rem;">
+                    <span>$0</span>
+                    <span>$200</span>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Size</label>
+                <div class="size-filter">
+                    <div class="size-option">S</div>
+                    <div class="size-option active">M</div>
+                    <div class="size-option">L</div>
+                    <div class="size-option">XL</div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Brand</label>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" name="brand" value="nike">
+                        <span>Nike</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" name="brand" value="adidas" checked>
+                        <span>Adidas</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" name="brand" value="puma">
+                        <span>Puma</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" name="brand" value="underarmour">
+                        <span>Under Armour</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="products-header">
+                <h2 class="products-title">Men's Clothing (<span class="results-count">24 items</span>)</h2>
+                <select id="sort-select" class="sort-select">
+                    <option value="featured">Sort by: Featured</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="name">Name: A to Z</option>
+                </select>
+            </div>
+
+            <div class="product-grid"></div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn-primary">Load More Products</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+
+<script src="auth.js"></script>
+
+<script id="login-click-fix">
+document.addEventListener('DOMContentLoaded', function () {
+  var selector = 'a#navLogin, a[href$="login.html"], a';
+  var candidates = Array.from(document.querySelectorAll(selector));
+  var loginA = candidates.find(function (a) {
+    var txt = (a.textContent || '').trim().toLowerCase();
+    var href = (a.getAttribute('href') || '').trim().toLowerCase();
+    return txt === 'login' || href.endsWith('login.html');
+  });
+  if (!loginA) return;
+  loginA.setAttribute('href', 'login.html');
+  loginA.removeAttribute('onclick');
+  loginA.addEventListener('click', function (e) {
+    e.stopImmediatePropagation();
+    // don't preventDefault to allow normal navigation
+    // but explicitly set location in case other scripts block it
+    setTimeout(function(){ try { window.location.href = 'login.html'; } catch(e){} }, 0);
+  }, true);
+});
+</script>
+</body>
+</html>

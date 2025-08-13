@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - MenStyle</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- NAV_FIX_START -->
+<style>
+  .navbar{background:#2f4052;color:#fff;padding:12px 20px;}
+  .navbar .container{display:flex;align-items:center;gap:24px;max-width:1200px;margin:0 auto;}
+  .navbar .logo{font-weight:700;font-size:28px;color:#61b3ff;text-decoration:none;}
+  .navbar .nav-links{list-style:none;margin:0;padding:0;display:flex;gap:18px;align-items:center;}
+  .navbar .nav-links li{list-style:none;}
+  .navbar .nav-links a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;display:flex;align-items:center;gap:8px;}
+  .navbar .nav-links a:hover{background:rgba(255,255,255,.1);}
+</style>
+<!-- NAV_FIX_END -->
+</head>
+<body>
+    <!-- Navigation -->
+    <!-- NAV_START -->
+<nav class="navbar">
+  <div class="container">
+    <a class="logo" href="index.html">MenStyle</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="register.html">Register</a></li>
+      <li><a href="profile.html" id="nav-profile">Profile</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- NAV_END -->
+
+    <!-- Cart Content -->
+    <div class="cart-container">
+        <h1 class="cart-title">Shopping Cart</h1>
+        
+        <div class="cart-items-container">
+            <!-- Cart items will be rendered by JavaScript -->
+        </div>
+
+        <div class="cart-summary-section">
+            <div class="promo-section">
+                <h3>Apply Promo Code</h3>
+                <div class="promo-form">
+                    <input type="text" id="promo-code" class="promo-input" placeholder="Enter promo code">
+                    <button class="btn-primary apply-promo-btn">Apply</button>
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <h3>Order Summary</h3>
+                
+                <div class="summary-row">
+                    <span>Subtotal (2 items):</span>
+                    <span class="summary-subtotal">$109.98</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Shipping:</span>
+                    <span class="summary-shipping">$9.99</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Tax:</span>
+                    <span class="summary-tax">$8.80</span>
+                </div>
+                
+                <div class="summary-total">
+                    <span>Total:</span>
+                    <span class="summary-total-amount">$128.77</span>
+                </div>
+                
+                <button class="btn-primary checkout-btn">
+                    Proceed to Checkout
+                </button>
+                
+                <div class="continue-shopping">
+                    <a href="products.html">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+
+<script src="auth.js"></script>
+
+<script>
+(function(){
+  function findCheckoutButton(){
+    // prefer element with id or class
+    var btn = document.getElementById('checkoutBtn') || document.querySelector('.checkout-btn');
+    if (btn) return btn;
+    // fallback: search buttons/links by text
+    var all = Array.from(document.querySelectorAll('button, a, input[type="button"], input[type="submit"]'));
+    return all.find(function(el){
+      var t = (el.innerText || el.value || '').trim().toLowerCase();
+      return t.includes('proceed to checkout') || t.includes('checkout');
+    });
+  }
+  function setFlash(msg){ try{ localStorage.setItem('flash_msg', msg); }catch(e){} }
+  function emptyCart(){
+    try{ localStorage.setItem('cart', JSON.stringify([])); }catch(e){}
+    // try update cart list in page
+    var list = document.querySelector('.cart-items, #cart-items, .cart-list');
+    if (list) list.innerHTML = '<p>Your cart is empty.</p>';
+    // update badge if helper exists
+    if (window.__auth && window.__auth.updateCartBadge) window.__auth.updateCartBadge();
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var btn = findCheckoutButton();
+    if (!btn) return;
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      // Notify user
+      try {
+        setFlash('Order placed successfully!');
+        // show immediate alert (simple + cross-page toast on next load)
+        alert('Order placed successfully!');
+      } catch(err){}
+      // Clear cart
+      emptyCart();
+      // Optionally go home; comment out if you want to stay
+      // window.location.href = 'index.html';
+    });
+  });
+})();
+</script>
+
+<script id="login-click-fix">
+document.addEventListener('DOMContentLoaded', function () {
+  var selector = 'a#navLogin, a[href$="login.html"], a';
+  var candidates = Array.from(document.querySelectorAll(selector));
+  var loginA = candidates.find(function (a) {
+    var txt = (a.textContent || '').trim().toLowerCase();
+    var href = (a.getAttribute('href') || '').trim().toLowerCase();
+    return txt === 'login' || href.endsWith('login.html');
+  });
+  if (!loginA) return;
+  loginA.setAttribute('href', 'login.html');
+  loginA.removeAttribute('onclick');
+  loginA.addEventListener('click', function (e) {
+    e.stopImmediatePropagation();
+    // don't preventDefault to allow normal navigation
+    // but explicitly set location in case other scripts block it
+    setTimeout(function(){ try { window.location.href = 'login.html'; } catch(e){} }, 0);
+  }, true);
+});
+</script>
+</body>
+</html>

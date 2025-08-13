@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MenStyle - Men's Fashion Store</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- NAV_FIX_START -->
+<style>
+  .navbar{background:#2f4052;color:#fff;padding:12px 20px;}
+  .navbar .container{display:flex;align-items:center;gap:24px;max-width:1200px;margin:0 auto;}
+  .navbar .logo{font-weight:700;font-size:28px;color:#61b3ff;text-decoration:none;}
+  .navbar .nav-links{list-style:none;margin:0;padding:0;display:flex;gap:18px;align-items:center;}
+  .navbar .nav-links li{list-style:none;}
+  .navbar .nav-links a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;display:flex;align-items:center;gap:8px;}
+  .navbar .nav-links a:hover{background:rgba(255,255,255,.1);}
+</style>
+<!-- NAV_FIX_END -->
+</head>
+<body>
+    <!-- Navigation -->
+    <!-- NAV_START -->
+<nav class="navbar">
+  <div class="container">
+    <a class="logo" href="index.html">MenStyle</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="register.html">Register</a></li>
+      <li><a href="profile.html" id="nav-profile">Profile</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- NAV_END -->
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">New Collection 2024</h1>
+            <p class="hero-subtitle">Discover the latest trends in men's fashion</p>
+            <a href="products.html" class="cta-button">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="product-grid">
+                <div class="product-card" data-product-id="1">
+                    <div class="product-image">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 2L3 6V20C3 21.1 3.89 22 5 22H19C20.1 22 21 21.1 21 20V6L18 2H6Z" stroke="currentColor" stroke-width="2"/>
+                            <polyline points="3,6 21,6" stroke="currentColor" stroke-width="2"/>
+                            <path d="M16 10C16 11.1046 15.1046 12 14 12C12.8954 12 12 11.1046 12 10" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <div class="product-label">Premium T-Shirt</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Premium Cotton T-Shirt</h3>
+                        <div class="product-price">$29.99</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(1, 'Premium Cotton T-Shirt', 29.99)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <circle cx="8" cy="21" r="1" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="19" cy="21" r="1" stroke="currentColor" stroke-width="2"/>
+                                <path d="M2.05 2.05H4L6.2 12.6C6.37 13.39 7.06 14 7.9 14H19.1C19.94 14 20.63 13.39 20.8 12.6L22 7H5.12" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="2">
+                    <div class="product-image">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <path d="M8 2V22" stroke="currentColor" stroke-width="2"/>
+                            <path d="M16 2V22" stroke="currentColor" stroke-width="2"/>
+                            <path d="M4 7H20" stroke="currentColor" stroke-width="2"/>
+                            <path d="M4 17H20" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <div class="product-label">Designer Jeans</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Designer Slim Jeans</h3>
+                        <div class="product-price">$79.99</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(2, 'Designer Slim Jeans', 79.99)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <circle cx="8" cy="21" r="1" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="19" cy="21" r="1" stroke="currentColor" stroke-width="2"/>
+                                <path d="M2.05 2.05H4L6.2 12.6C6.37 13.39 7.06 14 7.9 14H19.1C19.94 14 20.63 13.39 20.8 12.6L22 7H5.12" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="3">
+                    <div class="product-image">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <path d="M20.38 3.46L16 2C15.47 1.86 14.9 1.86 14.37 2L10 3.46C9.63 3.56 9.37 3.93 9.37 4.33V15.85C9.37 16.56 9.95 17.15 10.66 17.15C11.07 17.15 11.44 16.95 11.66 16.62L12 16L12.34 16.62C12.56 16.95 12.93 17.15 13.34 17.15C14.05 17.15 14.63 16.56 14.63 15.85V4.33C14.63 3.93 14.37 3.56 14 3.46Z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <div class="product-label">Casual Shirt</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Casual Button Shirt</h3>
+                        <div class="product-price">$49.99</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(3, 'Casual Button Shirt', 49.99)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <circle cx="8" cy="21" r="1" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="19" cy="21" r="1" stroke="currentColor" stroke-width="2"/>
+                                <path d="M2.05 2.05H4L6.2 12.6C6.37 13.39 7.06 14 7.9 14H19.1C19.94 14 20.63 13.39 20.8 12.6L22 7H5.12" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="4">
+                    <div class="product-image">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                                       <path d="M4 22C4 17.5817 7.58172 14 12 14C16.4183 14 20 17.5817 20 22H18C18 18.6863 15.3137 16 12 16C8.68629 16 6 18.6863 6 22H4Z" fill="currentColor"/>
+                            <path d="M12 14C15.3137 14 18 11.3137 18 8C18 4.68629 15.3137 2 12 2C8.68629 2 6 4.68629 6 8C6 11.3137 8.68629 14 12 14Z" fill="currentColor"/>
+                        </svg>
+                        <div class="product-label">Sport Jacket</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Sport Jacket</h3>
+                        <div class="product-price">$129.99</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(4, 'Sport Jacket', 129.99)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <circle cx="8" cy="21" r="1" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="19" cy="21" r="1" stroke="currentColor" stroke-width="2"/>
+                                <path d="M2.05 2.05H4L6.2 12.6C6.37 13.39 7.06 14 7.9 14H19.1C19.94 14 20.63 13.39 20.8 12.6L22 7H5.12" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About MenStyle</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+
+<script src="auth.js"></script>
+
+<script id="login-click-fix">
+document.addEventListener('DOMContentLoaded', function () {
+  var selector = 'a#navLogin, a[href$="login.html"], a';
+  var candidates = Array.from(document.querySelectorAll(selector));
+  var loginA = candidates.find(function (a) {
+    var txt = (a.textContent || '').trim().toLowerCase();
+    var href = (a.getAttribute('href') || '').trim().toLowerCase();
+    return txt === 'login' || href.endsWith('login.html');
+  });
+  if (!loginA) return;
+  loginA.setAttribute('href', 'login.html');
+  loginA.removeAttribute('onclick');
+  loginA.addEventListener('click', function (e) {
+    e.stopImmediatePropagation();
+    // don't preventDefault to allow normal navigation
+    // but explicitly set location in case other scripts block it
+    setTimeout(function(){ try { window.location.href = 'login.html'; } catch(e){} }, 0);
+  }, true);
+});
+</script>
+</body>
+</html>
